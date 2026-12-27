@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+# Source common USB sample options used to initialize new experimental USB
+# device stack. The scope of these options is limited to USB samples in project
+# tree, you cannot use them in your own application.
+source "samples/subsys/usb/common/Kconfig.sample_usbd"
+
+config SAMPLE_GUD_BUFFER_SIZE
+	int "Pixel buffer size"
+	default 16384
+	range 1024 1048576
+	help
+	  Size in bytes of the buffer that receives pixel data. It must hold at
+	  least one line of the display. The host splits updates that do not fit
+	  into several transfers, a larger buffer reduces their number.
+
+source "Kconfig.zephyr"

@@ -1,0 +1,22 @@
+sample:
+  name: USB display
+common:
+  tags:
+    - usb
+    - display
+  build_only: true
+tests:
+  sample.subsys.usb.gud:
+    depends_on:
+      - usbd
+    min_flash: 128
+    filter: dt_chosen_enabled("zephyr,display")
+    integration_platforms:
+      - stm32h573i_dk/stm32h573xx
+      - stm32h7s78_dk/stm32h7s7xx/ext_flash_app
+  sample.subsys.usb.gud.usbip:
+    platform_allow:
+      - native_sim/native/64
+    extra_args: SNIPPET=usbip-native-sim
+    extra_configs:
+      - CONFIG_UHC_BUF_POOL_SIZE=8192
