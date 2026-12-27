@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: In-memory display implemented by the test
+
+compatible: "vnd,test-display"
+
+include: display-controller.yaml
